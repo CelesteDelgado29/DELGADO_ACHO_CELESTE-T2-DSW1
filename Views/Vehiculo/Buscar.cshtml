@@ -1,0 +1,74 @@
+﻿@model IEnumerable<GestionVehiculos.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Buscar vehículos";
+}
+
+<h1>Buscar vehículos</h1>
+
+<form asp-action="Buscar" method="get" class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <label class="form-label">Marca</label>
+        <input type="text" name="marca" value="@ViewBag.Marca"
+               class="form-control" placeholder="Ej. Toyota" />
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Modelo</label>
+        <input type="text" name="modelo" value="@ViewBag.Modelo"
+               class="form-control" placeholder="Ej. Corolla" />
+    </div>
+
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary me-2">Buscar</button>
+        <a asp-action="Buscar" class="btn btn-secondary">Limpiar</a>
+    </div>
+
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Placa</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-center">
+                    No se encontraron vehículos.
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td>@v.Placa</td>
+                    <td>@v.Marca</td>
+                    <td>@v.Modelo</td>
+                    <td>@v.Anio</td>
+                    <td>@v.Precio.ToString("N2")</td>
+                    <td>@v.Estado</td>
+                    <td>
+                        <a asp-action="Detalle" asp-route-id="@v.Id"
+                           class="btn btn-info btn-sm">
+                            Ver detalle
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
